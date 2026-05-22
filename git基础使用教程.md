@@ -77,3 +77,87 @@ d_rsa.pub为公钥   id_rsa为私钥（用记事本打开）
 ![我勒个豆啊](img/one.png)
 
 #### <1>git clone "ssh的地址"          ||同步线上
+
+## 三 分支管理
+
+### 1 .分支相关指令
+
+####<2>git branch 分支名                             ||创建分支
+
+#### <3>git checkout 分支名                         ||切换分支
+
+####<4>git checkout -b 分支名                   ||创建并切换分支
+
+####<5>git branch -d 分支名                        ||删除分支
+
+<!删除分支时一定要先退出该分支!>
+
+#### <6>git merge 被合并的分支名               ||合并分支
+
+
+
+### 2.线上分支基本步骤示例
+
+##### 1. 创建并切换到 feature/login 分支.
+git checkout -b feature/login
+
+##### 2. 做一些修改（模拟添加登录页面）
+echo "<form>登录</form>" > login.html
+git add login.html
+git commit -m "add login page"
+
+##### 3. 推送本地分支到远程仓库origin（线上会创建 feature/login）
+git push -u origin feature/login
+
+##### 4. 切回 main 分支，准备合并
+git checkout main
+
+##### 5. 拉取最新的远程 main（确保是最新）
+git pull origin main
+
+##### 6. 合并 feature/login 到 main
+git merge feature/login
+
+##### 7. 推送到远程 main
+git push origin main
+
+##### 8. 删除本地 feature/login 分支（先切到 main 或别的分支）
+git branch -d feature/login
+
+##### 9. （可选）删除远程 feature/login 分支
+git push origin --delete feature/login
+
+## 四 忽略文件操作
+
+<!在项目目录下有很多万年不变的文件目录,例如dss、 is、 images等,或者还有一些目录即便有改动,我们也不想让其提交到远程仓库的文档,此时我们可以使用“忽略文件”机制来实现需求。!>
+
+<添加一个.gitignore文件，在该文件内声明忽略规则>
+
+<windos系统不允许创建以.开头的文件，可以在命令行中输入touch .gitignore>
+
+### 1 常见规则
+
+#### <1>/mtk（文件夹名）/                                    ||过滤整个mtk文件夹
+
+#### <2>*.zip（文件类型）                                     ||过滤所有的zip类型文件
+
+#### <3>/mkt/do.c                                                         ||过滤具体的某个文件
+
+#### <4>!index.php（文件名）                              ||忽略具体的某个文件
+
+## 五 Git实用技巧
+
+### 1 图形化管理工具
+
+#### <1>Github for Desktop
+
+#### <2>Source tree
+
+#### <3>TortoiseGit
+
+#### <4>Git GUI Here
+
+ <自带但是全英文界面，功能也不如上面的
+
+>
+
